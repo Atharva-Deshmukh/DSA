@@ -19,7 +19,7 @@ TC: O(n) + O(words.length) + O(uniqueWords in map iteration)
 SC: O(uniqueWords) + O(words.length)
 
 Way-2: Without built-in functions
-- Use two pointer appoach to iterate string and extract words
+- Iterate string and extract words
 - We will need map anyways
 
 TC: O(n) + O(uniqueWords)

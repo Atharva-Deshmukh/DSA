@@ -30,14 +30,22 @@ Approach:
            0  1  2  3  4
   let a = [1, 2, 3, 4, 5] k = 2
 
-  r = i
-  l = (i - k + 1)
+  set r = i
+      l = (i - k + 1)
 
-  We can see that the outgoing index of the window = (i - k)
+  Outgoing element of window = (i - k)
 
-- While sliding the window to right by 1,
-  remove outgoing element a[i - k] from the sum
-  add incoming element to the sum a[i]
+index:      0  1  2  3  4
+value:    [ 1, 2, 3, 4, 5 ]  k = 2
+
+i=1:      [ 1  2 ]  3  4  5     l=0, r=1   outgoing = i-k = -1 (nothing yet; window is just filling)
+i=2:        1 [ 2  3 ] 4  5     l=1, r=2   outgoing = 0 (value 1 leaves, value 3 enters)
+i=3:        1  2 [ 3  4 ] 5     l=2, r=3   outgoing = 1 (value 2 leaves, value 4 enters)
+i=4:        1  2  3 [ 4  5 ]    l=3, r=4   outgoing = 2 (value 3 leaves, value 5 enters)
+
+- While sliding the window to right by 1:
+  > remove outgoing element a[i - k] from the sum
+  > add incoming element to the sum a[i]
 
   TC: O(n)
   SC: O(1) 
@@ -65,7 +73,7 @@ function maxSubarraySum(a, k) {
     /* Now slide the window to right by one element */
     let r = k;
     while (r < n) {
-        currentSum -= (r - k);
+        currentSum -= a[r - k];
         currentSum += a[r];
         maxSum = (currentSum > maxSum)? currentSum: maxSum;
 
@@ -79,8 +87,9 @@ function maxSubarraySum(a, k) {
 
 You are given an integer array nums and an integer k. Find the maximum subarray sum of all 
 the subarrays of nums that meet the following conditions:
+- The length of the subarray is k
+- all the elements of the subarray are distinct.
 
-The length of the subarray is k, and all the elements of the subarray are distinct.
 Return the maximum subarray sum of all the subarrays that meet the conditions. 
 If no subarray meets the conditions, return 0.
 
@@ -117,7 +126,7 @@ function maximumSubarraySumUniqueElements(a: number[], k: number): number {
     let hash = new Map();
     let currentSum = 0;
 
-    /* First window */
+    /* First window - A fixed-size window needs a state that is always exactly the last k elements.*/
     for(let i = 0; i < k; i++) {
 
         /* Maintain hash */
@@ -128,7 +137,7 @@ function maximumSubarraySumUniqueElements(a: number[], k: number): number {
         currentSum += a[i];
     }
 
-    /* Update maxSum only if we have unique elements in this window */
+    /* Update maxSum only if we have unique elements in this window - for the first window hash.size accurately tells unique elements */
     if(hash.size === k) maxSum = (currentSum > maxSum)? currentSum: maxSum;
 
     /* Move the window forward now */

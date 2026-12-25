@@ -37,14 +37,15 @@ SC: no of windows = O(n) for answer
                                             OPTIMISATION
                                             ------------
 
-- We anyways need to traverse whole array, so (n - k) is required, but we can optimise the k part
-  we can calculate and store the maxWindow in a single pass/iteration
-- We can solve this using a monotonic queue (a dequeue preferably so that sorting can be easily maintained)
-- Note: the queue will only have elements for the current window, so q.size <= k only
+- The queue will only have elements for the current window, so q.size <= k only
 - Also, store the indices only in queue, because we need to know the position of the element
   to determine if its in the window or not
 
-Logic:
+Logic: Maintain a deque of indices in decreasing order of their corresponding values.
+- Remove indices from the front that are outside the current window.
+- Remove indices from the back whose values are <= to the current element.
+- Insert the current index at the back.
+- Use the front index to obtain the maximum of each complete window.
 
     For i from 0 to n-1:
 
@@ -55,14 +56,26 @@ Logic:
         2. Maintain decreasing order in the deque:
             while deque not empty AND nums[deque.rear()] <= nums[i]:
                 pop_rear()
-            
-            We are popping because we need to get the maximum of that window, so push max only
 
         3. Push current index i
 
-        First window starts at (k - 1)th index, and after that, every iteration, the window updates
         4. If i >= k-1:
             answer.push(nums[deque.front()])
+
+Dry run: nums = [1, 3, -1, -3, 5, 3, 6, 7], k = 3
+    Deque holds indices (values in brackets). Front = max of window.
+
+    i=0 (1):  push 0                          deque [0]       (1)
+    i=1 (3):  1 < 3, pop 0; push 1            deque [1]       (3)
+    i=2 (-1): push 2                          deque [1,2]     (3,-1)        ans 3
+    i=3 (-3): push 3                          deque [1,2,3]   (3,-1,-3)     ans 3
+    i=4 (5):  index 1 out of window, pop front
+              pop 3 and 2 (smaller), push 4   deque [4]       (5)           ans 5
+    i=5 (3):  push 5                          deque [4,5]     (5,3)         ans 5
+    i=6 (6):  pop 5 and 4 (smaller), push 6   deque [6]       (6)           ans 6
+    i=7 (7):  pop 6 (smaller), push 7         deque [7]       (7)           ans 7
+
+    Result: [3, 3, 5, 5, 6, 7]
 
 TC: O(n) for iteration
 SC: O(n) for answer + O(k) for dequeue */
@@ -138,7 +151,7 @@ function maxSlidingWindow(a: number[], k: number): number[] {
         /* Remove those indices from the queue that are not the part of the current window */
         if((!dq.isEmpty()) && (dq.getFront()! <= (i - k))) dq.dequeueFront();
 
-        /* Keep the queue monotonic - q.front() always has max ele's index*/
+        /* Keep the queue monotonic: q.front() always has max ele's index*/
         while((!dq.isEmpty()) && (a[dq.getRear()!] <= a[i])) dq.dequeueRear();
 
         /* Push the current element index in the dequeue */

@@ -95,39 +95,6 @@ l and r will be at i = 0, for window size 1
 
  TC: O(n + n) -> shrinking + expanding (goes max till n)
  SC: O(1)
-
-
-            OPTIMAL APPROACH (this is only when we are asked the length, and not the acutal subarray)
-            -----------------------------------------------------------------------------------------
-
-We need to only return the length, not actual subarray, so 
-instead of shrinking when we have maxLen=3, we can explore the subarrays 
->= maxLen3 with condition satisfied, the inner loop gets optimised this way
-
-In code, instead of while(sum > k), do if(sum > k)
-so, this will just shrink once and then alway increase the window size
-
- l = 0; r = 0; sum = 0; maxLen = 0
-
- while(r < n) {
-    sum += arr[r];
-
-    // if it was an invalid window, shrink once
-    if((l <= r) && (sum > k)) {
-        sum -= arr[l];
-        l++;
-    }
-
-    // when the window becomes valid, update maxLen
-    if(sum <= k) maxLen = Max(maxLen, (r - l + 1));    // in case we are asked to print subarray, store l and r
-
-    r++;
- }
-
- TC: O(n) ->  expanding (goes max till n)
- SC: O(1)
-
-NOTE: the above approaches only work for subarrays with all positive elements
 */
 
 function findMaxSubarrayLengthWithSumLessThanK(a, k) {
@@ -151,29 +118,8 @@ function findMaxSubarrayLengthWithSumLessThanK(a, k) {
     return maxLen;
 }
 
-/* When maximum sum is asked */
-function findMaxSubarraySum(a, k) {
-    const n = a.length
-
-    let l = 0, r = 0, sum = 0, maxSum = 0;
-
-    while (r < n) {
-        sum += a[r];
-
-        while ((l <= r) && (sum > k)) {
-            sum -= a[l];
-            l++;
-        }
-
-        if (sum <= k) maxSum = Math.max(maxSum, sum);
-
-        r++;
-    }
-
-    return maxSum;
-}
-
-/* ONLY IF all elements are POSITIVE, then we can use sliding window to find Longest Subarray with sum equal to K */
+/* VARIANT: maximum subarray with sum = k
+   ONLY IF all elements are POSITIVE, then we can use sliding window to find Longest Subarray with sum equal to K */
 function lengthOfLongestSubarrayWithSumK(arr: number[], k: number): number {
     let left = 0;
     let sum = 0;

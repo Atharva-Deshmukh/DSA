@@ -22,6 +22,33 @@ Explanation: No subarray with sum = 5 is present in arr[].
 
 - Generate all subarrays, whenver sum is k, update the longest length
 
+                                SLIDING WINDOW (Only if all elements > 0)
+                                -----------------------------------------
+
+- If all elements are positive, only then its guaranteed that shrinking window reduces the sum, and expanding window
+  increases the sum
+                                
+function lengthOfLongestSubarrayWithSumK(arr: number[], k: number): number {
+    let left = 0;
+    let sum = 0;
+    let maxLen = -1;
+
+    for (let right = 0; right < arr.length; right++) {
+        sum += arr[right];
+
+        while (sum > k) {
+            sum -= arr[left];
+            left++;
+        }
+
+        if (sum === k) {
+            maxLen = Math.max(maxLen, right - left + 1);
+        }
+    }
+
+    return maxLen;
+}
+
 
                                                 PREFIX SUM
                                                 ----------

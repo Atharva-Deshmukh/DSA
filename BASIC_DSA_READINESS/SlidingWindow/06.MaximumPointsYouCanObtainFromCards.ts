@@ -1,7 +1,7 @@
 /* 1423. Maximum Points You Can Obtain from Cards
 
 There are several cards arranged in a row, and each card has an associated number of points. 
-The points are given in the integer array cardPoints.
+The points are given cardPoints[]
 In one step, you can take one card from the beginning or from the end of the row. 
 You have to take exactly k cards.
 Your score is the sum of the points of the cards you have taken.
@@ -65,7 +65,6 @@ k - 2 from right and 2 from left     leftSum = (1 + 2) = 3        rightSum = 1  
 0 from right and k from left         leftSum = (1 + 2 + 3) = 6    rightSum = 0               Max = 6 (6 + 0)
 
 So, basically, cases are repeating, hence go for first k elements from left case only 
-as unncessary repeatition will be there
 */
 
 function maxScore(cardPoints: number[], k: number): number {
@@ -81,13 +80,16 @@ function maxScore(cardPoints: number[], k: number): number {
 
     maxSum = Math.max(maxSum, leftSum + rightSum);
 
-    /* Now, reduce elements from left and start picking from right 
+    /* Now start picking from right 
     
         Let cardPoints = [1,2,3,4,5,6,1], k = 3
                           0 1 2 3 4 5 6
 
-        if we leave (k - 1), we will be at (k-2) | from right, index (n - 1) will be picked
-        if we leave (k - 2), we will be at (k-3) | from right, index (n - 2) will be picked
+        left                                       right
+        
+        pick (k - 1)th                             none picked
+        pick (k - 2)th                             (n - 1)th picked
+        pick (k - 3)th                             (n - 2)th picked
     */
      
     let rightPointer: number = (n - 1);

@@ -55,7 +55,7 @@ let s = c a d b z a b c d
         l
         r
 
-we will also maintain the hash where we store the <char, latest_occurrence_index>
+Maintain the hash = <char, latest_occurrence_index>
 
 i = 0:
         c a d b z a b c d  
@@ -110,7 +110,7 @@ i = 5:
 
         c a d b z a b c d                        Now, that repeating a will be gone, but this window is smaller
         0 1 2 3 4 5 6 7 8                        So, don't update maxLen, 
-            l       r                            before doing r++, update a's index in the map and r++
+            l     r                              before doing r++, update a's index in the map and r++
 
     maxLen = 5
     hash = (c, 0), (a, 5), (d, 2), (b, 3), (z, 4)
@@ -119,7 +119,7 @@ i = 5:
 i = 6:
         c a d b z a b c d  
         0 1 2 3 4 5 6 7 8
-        l           r
+            l       r
     
         a[r] IS IN HASH
 
@@ -129,7 +129,7 @@ i = 6:
 
         c a d b z a b c d                        Now, that repeating b will be gone, but this window is smaller
         0 1 2 3 4 5 6 7 8                        So, don't update maxLen, 
-                l     r                          before doing r++, update b's index in the map and r++
+                l   r                            before doing r++, update b's index in the map and r++
 
     maxLen = 5
     hash = (c, 0), (a, 5), (d, 2), (b, 6), (z, 4)
@@ -142,34 +142,34 @@ i = 6:
     
         a[r] IS IN HASH
 
-        c a d b z a b c d                         we will move previously seen index + 1
-        0 1 2 3 4 5 6 7 8
+        c a d b z a b c d                         NOTE: If l is updated to 0, then, window won't move ahead
+        0 1 2 3 4 5 6 7 8                               c's previous index (0) < l, so keep l same
                 l     r
 
-        c a d b z a b c d                        Now, that repeating c will be gone, this window is also larger
-        0 1 2 3 4 5 6 7 8                        So, UPDATE maxLen
-            l           r                        before doing r++, update c's index in the map and r++
+        c a d b z a b c d                        Window is z a b c (length 4), which is smaller
+        0 1 2 3 4 5 6 7 8                        So, DONT UPDATE maxLen
+                l     r                          before doing r++, update c's index in the map and r++
 
-    maxLen = 6
+    maxLen = 5
     hash = (c, 7), (a, 5), (d, 2), (b, 6), (z, 4)
             ||||
 
  i = 8:
         c a d b z a b c d  
         0 1 2 3 4 5 6 7 8
-            l           r
+                l       r
     
         a[r] IS IN HASH
 
-        c a d b z a b c d                         we will move previously seen index + 1
+        c a d b z a b c d                         d's previous index (2) < l, so l stays
         0 1 2 3 4 5 6 7 8
-              l         r
+                l       r
 
-        c a d b z a b c d                        Now, that repeating d will be gone, but this window is smaller
+        c a d b z a b c d                        Window is z a b c d (length 5), same as maxLen
         0 1 2 3 4 5 6 7 8                        So, DONT UPDATE maxLen
-              l           r                      before doing r++, update d's index in the map and r++
+                l       r                        before doing r++, update d's index in the map and r++
 
-    maxLen = 6
+    maxLen = 5
     hash = (c, 7), (a, 5), (d, 8), (b, 6), (z, 4)
                             ||||
 
@@ -191,7 +191,7 @@ function lengthOfLongestSubstring(s: string): number {
         }
         else {
             const lastIndex = map.get(s[r]);
-            if (lastIndex >= l) l = lastIndex + 1; // update l only if next index is ahead
+            if (lastIndex >= l) l = lastIndex + 1; // update l only if lastIndex is ahead, as window won't move ahead otherwise
             maxLen = Math.max(maxLen, (r - l + 1));
             map.set(s[r], r);
         }

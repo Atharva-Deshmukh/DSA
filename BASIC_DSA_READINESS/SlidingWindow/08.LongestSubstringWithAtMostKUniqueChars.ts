@@ -4,7 +4,7 @@ Longest Substring with K Uniques
 Longest Substring with At most K Uniques
 
 You are given a string s consisting only lowercase alphabets and an integer k.
- Your task is to find the length of the longest substring that contains exactly k distinct characters.
+Your task is to find the length of the longest substring that contains exactly k distinct characters.
 
 Note : If no such substring exists, return -1. 
 
@@ -27,7 +27,7 @@ Constraints:
     1 ≤ k ≤ 26
 
 Approach:
-- Same variable sliding window approach we used in sum <= k problem, just here
+- Same variable sliding window approach we used in 05: sum <= k problem, just here
   instead of sum, we use map.size */
 
 function longestSubstrWithExactKDistinctChars(a, k) {
@@ -38,7 +38,7 @@ function longestSubstrWithExactKDistinctChars(a, k) {
 
     while (r < n) {
         
-        /* Add the character to the map */
+        /* Add the current character to the map */
         if(!map.has(a[r])) map.set(a[r], 1);
         else map.set(a[r], map.get(a[r]) + 1);
 

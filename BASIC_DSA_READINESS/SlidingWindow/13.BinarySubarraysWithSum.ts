@@ -77,6 +77,15 @@ NOTE:
 How to calculate number of subarrays with sum <= k
 - Follow the common sliding window template pattern, with just one change
 
+    let current window = [1, 1, 0, 0]  and k = 2
+                          l        r
+
+                          subarrays with sum <= k = [[0], [0, 0], [1, 0, 0], [1, 1, 0, 0]] ending at r
+
+                          Subarrays that don't end at r have already been counted in previous iterations
+
+                          hence count += 4 = (r - l + 1)
+
 
                             function findMaxSubarrayLengthWithSumLessThanK(a, k) {
                                 const n = a.length
@@ -98,15 +107,7 @@ How to calculate number of subarrays with sum <= k
                                 }
 
                                 return count;
-                            }
-
-    Ex: a = [1, 1, 0, 0, 1]   k = 2
-             i        j
-             
-    adding two zeros also kept the sum <= 2, so [0] and [0, 0] are also the subarrays with sum <= k
-    So number of subarrays with sum <= k are all those ending with j here
-    [1, 1, 0, 0], [1, 1, 0], [0, 0], [0] === length of this subarray
-    hence count += (r - l + 1) */
+ */
 
 function findCountOfSubarraysWithSumLessThanK(a, k) {
     const n = a.length

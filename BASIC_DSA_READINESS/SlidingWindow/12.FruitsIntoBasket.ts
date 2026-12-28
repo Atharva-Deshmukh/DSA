@@ -42,7 +42,8 @@ This can be converted to -> Length of longest subarray with at most k distinct c
 */
 
 function totalFruit(a: number[]): number {
-    const n = a.length;const k = 2;
+    const n = a.length;
+    const k = 2;
 
     let l = 0, r = 0, maxLen = -1; /* keep maxLen = -1, because return -1 if maxLen never updates */
     let map = new Map();

@@ -44,7 +44,8 @@ TC: O(n ^ 2)
 SC: O(1)
 
 Approach:
-- Use Binary subarrays logic.
+- Similar logic of max consequtive ones
+- Then Use Binary subarrays logic.
     Number of subarrays with k odd numbers = 
     Number of subarrays with <= k odd numbers - Number of subarrays with <= (k - 1) odd numbers
 */

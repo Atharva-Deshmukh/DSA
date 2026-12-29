@@ -163,7 +163,7 @@ j = 3:
 j = 4:
          0  1  2  3  4  5
         [1, 2, 3, 1, 3, 2]     k = 2
-            i        j
+               i     j
 
          a[j] in set and set.size <= k, so return true;
 

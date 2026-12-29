@@ -426,7 +426,7 @@ function minWindow(s: string, t: string): string {
         t_map[s.charCodeAt(r)]--;
         
         /* Keep shrinking the window and update minLen until the count is valid */
-        while((count === n2) && (l <= r)) {
+        while((l <= r) && (count === t.length)) {
 
             if((r - l + 1) < minLen) {
                 startIndex = l;
